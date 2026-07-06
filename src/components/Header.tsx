@@ -1,0 +1,164 @@
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Menu, X, Copy, ExternalLink, ShieldCheck } from "lucide-react";
+import { siteConfig } from "../config/site";
+import { useToast } from "./ToastContext";
+
+export const Header: React.FC = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { showToast } = useToast();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleCopyIp = () => {
+    navigator.clipboard.writeText(siteConfig.server.java.ip);
+    showToast(`IP Server ${siteConfig.server.java.ip} berhasil disalin!`, "success");
+  };
+
+  const menuItems = [
+    { name: "Beranda", href: "#beranda" },
+    { name: "Fitur", href: "#fitur" },
+    { name: "Rules", href: "#rules" },
+    { name: "Rank", href: "#rank" },
+    { name: "Server", href: "#server" },
+  ];
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300">
+      {/* 1. Developer Bar (Sticky and Integrated) */}
+      <div className="w-full bg-[#f97316]/10 border-b border-[#f97316]/20 backdrop-blur-md py-1.5 px-4 text-center">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-medium">
+          <div className="flex items-center gap-1.5 text-orange-200">
+            <span className="inline-block w-2 h-2 rounded-full bg-brand-orange animate-pulse" />
+            Developed by <span className="font-bold text-white">{siteConfig.developer.name}</span> • WhatsApp {siteConfig.developer.phone}
+          </div>
+          <a
+            href={siteConfig.developer.portfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-orange text-white hover:bg-brand-orange-dark hover:scale-105 active:scale-95 transition-all text-[11px] font-semibold"
+          >
+            Lihat Website Lain
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+      </div>
+
+      {/* 2. Main Navigation Bar */}
+      <nav
+        className={`w-full transition-all duration-300 ${
+          isScrolled
+            ? "bg-[#030307]/90 backdrop-blur-xl border-b border-white/5 py-3 shadow-xl"
+            : "bg-transparent py-5 border-b border-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          {/* Logo & Server Name */}
+          <a href="#beranda" className="flex items-center gap-3 group">
+            <img
+              src={siteConfig.logo}
+              alt={`${siteConfig.name} Logo`}
+              referrerPolicy="no-referrer"
+              className="w-10 h-10 object-contain group-hover:scale-110 group-hover:rotate-6 transition-all duration-300"
+            />
+            <span className="font-display text-xl font-bold tracking-wider bg-gradient-to-r from-brand-orange to-brand-cyan bg-clip-text text-transparent group-hover:opacity-90 transition-opacity">
+              {siteConfig.name}
+            </span>
+          </a>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-8 font-medium">
+            <div className="flex items-center gap-6">
+              {menuItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-gray-300 hover:text-brand-orange text-sm tracking-wide transition-colors duration-200 relative py-1 group"
+                >
+                  {item.name}
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-orange transition-all duration-300 group-hover:w-full" />
+                </a>
+              ))}
+            </div>
+
+            {/* Copy IP CTA Button */}
+            <button
+              onClick={handleCopyIp}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-orange/15 hover:bg-brand-orange border border-brand-orange/30 hover:border-brand-orange hover:shadow-[0_0_15px_rgba(249,115,22,0.3)] text-brand-orange hover:text-white text-xs font-bold uppercase tracking-wider transition-all duration-300"
+            >
+              <Copy className="w-3.5 h-3.5" />
+              Copy IP
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center gap-3">
+            <button
+              onClick={handleCopyIp}
+              className="flex items-center justify-center p-2 rounded-xl bg-brand-orange/10 border border-brand-orange/30 text-brand-orange active:scale-95 transition-all"
+              aria-label="Copy IP Address"
+            >
+              <Copy className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label="Toggle Menu"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="md:hidden w-full bg-[#030307]/95 backdrop-blur-2xl border-b border-white/10 overflow-hidden"
+          >
+            <div className="px-4 py-6 flex flex-col gap-4">
+              {menuItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-gray-300 hover:text-brand-orange text-base font-semibold py-2 px-4 rounded-xl hover:bg-white/5 transition-colors"
+                >
+                  {item.name}
+                </a>
+              ))}
+              <div className="h-[1px] bg-white/10 my-2" />
+              <button
+                onClick={() => {
+                  handleCopyIp();
+                  setIsMobileMenuOpen(false);
+                }}
+                className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-brand-orange text-white font-bold text-sm tracking-wide shadow-lg active:scale-95 transition-all"
+              >
+                <Copy className="w-4 h-4" />
+                Copy IP Server
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+};

@@ -1,0 +1,6 @@
+{
+  "name": "Pluto SMP",
+  "description": "Website resmi Pluto SMP - Server Minecraft Space Fantasy Survival dengan petualangan luar angkasa, pulau melayang, dan komunitas yang hangat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

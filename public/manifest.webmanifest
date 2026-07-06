@@ -1,0 +1,16 @@
+{
+  "name": "Pluto SMP",
+  "short_name": "PlutoSMP",
+  "description": "Website Resmi Pluto SMP - Space Fantasy Survival Minecraft Server",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06060c",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
