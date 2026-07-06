@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Copy, ExternalLink, ShieldCheck } from "lucide-react";
+import { Menu, X, Copy, ExternalLink, ShieldCheck, MessageSquare, Users } from "lucide-react";
 import { siteConfig } from "../config/site";
 import { useToast } from "./ToastContext";
+import { useDeveloperData } from "../hooks/useDeveloperData";
 
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { showToast } = useToast();
+  const devData = useDeveloperData();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,22 +39,36 @@ export const Header: React.FC = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300">
-      {/* 1. Developer Bar (Sticky and Integrated) */}
+      {/* 1. Developer Bar (Sticky and Integrated with dynamic API data) */}
       <div className="w-full bg-[#f97316]/10 border-b border-[#f97316]/20 backdrop-blur-md py-1.5 px-4 text-center">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-medium">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4 text-xs font-medium">
           <div className="flex items-center gap-1.5 text-orange-200">
             <span className="inline-block w-2 h-2 rounded-full bg-brand-orange animate-pulse" />
-            Developed by <span className="font-bold text-white">{siteConfig.developer.name}</span> • WhatsApp {siteConfig.developer.phone}
+            Developed by <span className="font-bold text-white">{devData.name}</span> • WA: <a href={`https://wa.me/62${devData.whatsapp.substring(1)}`} target="_blank" rel="noopener noreferrer" className="hover:underline text-white font-bold">{devData.whatsapp}</a>
           </div>
-          <a
-            href={siteConfig.developer.portfolioUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-orange text-white hover:bg-brand-orange-dark hover:scale-105 active:scale-95 transition-all text-[11px] font-semibold"
-          >
-            Lihat Website Lain
-            <ExternalLink className="w-3 h-3" />
-          </a>
+          <div className="flex items-center gap-3">
+            {/* Dynamic Community Link */}
+            <a
+              href={devData.communityDiscord}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#5865F2]/20 text-[#5865F2] hover:bg-[#5865F2]/30 hover:text-white transition-all text-[11px] font-semibold border border-[#5865F2]/30"
+              title={devData.communityName}
+            >
+              <Users className="w-3 h-3" />
+              {devData.communityName}
+            </a>
+            {/* Dynamic Portfolio / Website Server Lain */}
+            <a
+              href={devData.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-orange text-white hover:bg-brand-orange-dark hover:scale-105 active:scale-95 transition-all text-[11px] font-semibold"
+            >
+              Website Server Lain
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
       </div>
 
