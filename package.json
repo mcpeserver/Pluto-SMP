@@ -1,8 +1,19 @@
 {
-  "name": "react-example",
+  "name": "pluto-smp-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Website Resmi Pluto SMP - Space Fantasy Survival Minecraft Server",
   "type": "module",
+  "author": "RAN DEV",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plutosmp/website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/plutosmp/website/issues"
+  },
+  "homepage": "https://plutosmp.biz.id",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
