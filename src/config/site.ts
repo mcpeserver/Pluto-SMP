@@ -54,9 +54,9 @@ export const siteConfig: SiteConfig = {
   tagline: "Space Fantasy Survival",
   description: "Website resmi Pluto SMP - Server Minecraft Space Fantasy Survival dengan petualangan luar angkasa yang menakjubkan, pulau melayang, dan komunitas yang hangat.",
   domain: "plutosmp.biz.id",
-  logo: "/logo.png",
-  heroBg: "/hero-bg.webp",
-  bgSection: "/background.webp",
+  logo: "/logo.jpg",
+  heroBg: "/hero-bg.jpg",
+  bgSection: "/background.jpg",
   tutorialUrl: "https://youtu.be/LEeK9tQC4S0?si=lwYvKb0lrzBSHfqo",
 
   server: {

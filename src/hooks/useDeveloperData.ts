@@ -8,6 +8,8 @@ export interface DeveloperData {
   communityName: string;
   communityWebsite: string;
   communityDiscord: string;
+  logoUrl: string;
+  heroUrl: string;
   isLoading: boolean;
   isOnline: boolean;
 }
@@ -20,6 +22,8 @@ const DEFAULT_DATA: DeveloperData = {
   communityName: "RAN DEV COMMUNITY",
   communityWebsite: "https://plutosmp.biz.id",
   communityDiscord: "https://discord.gg/9KUN2byKRM",
+  logoUrl: "/logo.jpg",
+  heroUrl: "/background.jpg",
   isLoading: true,
   isOnline: true,
 };
@@ -52,6 +56,10 @@ export function useDeveloperData() {
         const communityWebsite = json.community?.website || DEFAULT_DATA.communityWebsite;
         const communityDiscord = json.community?.discord || json.links?.discord || DEFAULT_DATA.communityDiscord;
         
+        // Handle dynamic images from API if defined, else use local defaults
+        const logoUrl = json.logo || json.images?.logo || json.website?.logo || DEFAULT_DATA.logoUrl;
+        const heroUrl = json.hero || json.hero_image || json.images?.hero || json.website?.hero || DEFAULT_DATA.heroUrl;
+
         const isOnline = json.status?.online !== undefined ? json.status.online : DEFAULT_DATA.isOnline;
 
         setData({
@@ -62,6 +70,8 @@ export function useDeveloperData() {
           communityName,
           communityWebsite,
           communityDiscord,
+          logoUrl,
+          heroUrl,
           isLoading: false,
           isOnline,
         });
@@ -76,6 +86,55 @@ export function useDeveloperData() {
       active = false;
     };
   }, []);
+
+  // Update DOM Head tags for Dynamic SEO, Open Graph (OG), and Favicons
+  useEffect(() => {
+    if (data.isLoading) return;
+
+    // 1. Dynamic Favicon Update
+    const favIcons = document.querySelectorAll("link[rel='icon']");
+    favIcons.forEach((el) => {
+      const linkEl = el as HTMLLinkElement;
+      if (linkEl.type === "image/png" || linkEl.href.includes("logo.png")) {
+        linkEl.href = data.logoUrl;
+      } else if (linkEl.type === "image/x-icon" || linkEl.href.includes("favicon.ico")) {
+        linkEl.href = data.logoUrl; // Fallback icon using logo image
+      }
+    });
+
+    const appleIcon = document.querySelector("link[rel='apple-touch-icon']") as HTMLLinkElement;
+    if (appleIcon) {
+      appleIcon.href = data.logoUrl;
+    }
+
+    // 2. Dynamic Author Meta Tag
+    const authorMeta = document.querySelector("meta[name='author']");
+    if (authorMeta) {
+      authorMeta.setAttribute("content", data.name);
+    }
+
+    // 3. Dynamic Open Graph Title & Description
+    const ogTitle = document.querySelector("meta[property='og:title']");
+    if (ogTitle) {
+      ogTitle.setAttribute("content", `Pluto SMP | Developed by ${data.name}`);
+    }
+
+    const twitterTitle = document.querySelector("meta[property='twitter:title']");
+    if (twitterTitle) {
+      twitterTitle.setAttribute("content", `Pluto SMP | Developed by ${data.name}`);
+    }
+
+    // 4. Dynamic Thumbnail / OG Image Update
+    const ogImage = document.querySelector("meta[property='og:image']");
+    if (ogImage) {
+      ogImage.setAttribute("content", data.heroUrl);
+    }
+
+    const twitterImage = document.querySelector("meta[property='twitter:image']");
+    if (twitterImage) {
+      twitterImage.setAttribute("content", data.heroUrl);
+    }
+  }, [data]);
 
   return data;
 }
